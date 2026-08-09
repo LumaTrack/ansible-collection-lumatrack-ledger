@@ -1,0 +1,25 @@
+namespace: lumatrack
+name: ledger
+version: 1.0.0
+readme: README.md
+authors:
+  - LumaTrack <support@lumatrack.io>
+description: >-
+  Record every Ansible playbook run, including the failures, as a priced run
+  event in LumaTrack.
+license:
+  - MIT
+tags:
+  - monitoring
+  - reporting
+  - roi
+  - automation
+  - awx
+repository: https://github.com/LumaTrack/lumatrack
+documentation: https://lumatrack.io/docs/integrations/ansible/
+homepage: https://lumatrack.io/
+issues: https://github.com/LumaTrack/lumatrack/issues
+build_ignore:
+  - tests
+  - .pytest_cache
+  - __pycache__

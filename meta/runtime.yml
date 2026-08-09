@@ -1,0 +1,4 @@
+---
+# The callback uses the standard library only, so the floor is just whatever
+# ansible-core supports rather than anything this collection needs.
+requires_ansible: ">=2.15.0"

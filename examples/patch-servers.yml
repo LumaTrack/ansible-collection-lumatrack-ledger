@@ -1,0 +1,27 @@
+---
+# A runnable example. With the callback enabled (see ansible.cfg next to this
+# file), running it reports one run event to LumaTrack:
+#
+#   export LUMATRACK_URL=https://lumatrack.io
+#   export LUMATRACK_KEY=lmt_your_ingest_key
+#   ansible-playbook -i localhost, -c local examples/patch-servers.yml
+#
+# It reports as a failure if any task fails or any host is unreachable, which
+# is the point: a ledger that only hears about the good runs is marketing.
+- name: Patch servers
+  hosts: all
+  gather_facts: false
+
+  tasks:
+    - name: Check for available updates
+      ansible.builtin.debug:
+        msg: "Pretending to check {{ inventory_hostname }} for updates"
+
+    - name: Apply updates
+      ansible.builtin.debug:
+        msg: "Pretending to patch {{ inventory_hostname }}"
+
+    # Uncomment to watch a failed run report as status=failure.
+    # - name: Break on purpose
+    #   ansible.builtin.fail:
+    #     msg: "demonstrating the failure path"
