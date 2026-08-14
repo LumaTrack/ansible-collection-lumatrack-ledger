@@ -1,6 +1,6 @@
 namespace: lumatrack
 name: ledger
-version: 1.0.0
+version: 1.0.1
 readme: README.md
 authors:
   - LumaTrack <support@lumatrack.io>

@@ -132,6 +132,34 @@ One `POST /api/v1/runs` per playbook execution, at the end:
 - **`failure_reason`** is whichever failure happened first, because the first
   one is usually the cause and everything after it is the consequence.
 
+## Roles, and what one run event covers
+
+Roles are covered, because a role only ever runs inside a playbook and the
+callback reports the playbook. A failure inside a role names both:
+
+```
+failure_reason: task failed: nginx_patch : Restart nginx
+```
+
+The unit of reporting is one playbook execution, not one role. A `site.yml`
+that runs five roles produces a single run event against `site.yml`'s slug, and
+the individual roles do not appear in the ledger. If a role is an automation
+you want valued on its own, give it its own playbook and map that.
+
+Ad-hoc `ansible` commands report nothing by default. The ad-hoc CLI skips
+notification callbacks unless `bin_ansible_callbacks` is on:
+
+```ini
+[defaults]
+bin_ansible_callbacks = True
+```
+
+Leaving it off is usually right. A one-off `ansible fleet -m ping` is not an
+automation run with a manual baseline behind it. Turn it on and set
+`LUMATRACK_AUTOMATION` for those invocations, because Ansible names the
+synthetic playbook `__adhoc_playbook__` and the fallback turns that into a slug
+called `adhoc-playbook`.
+
 ## Reporting never breaks your play
 
 The callback catches everything. An unreachable LumaTrack, a bad key, a

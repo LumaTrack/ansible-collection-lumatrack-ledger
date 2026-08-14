@@ -22,6 +22,15 @@ DOCUMENTATION = """
       is marketing.
     - Uses the Python standard library only, so nothing needs installing into
       the control node's interpreter.
+    - Roles are covered, since a role runs inside a playbook. The unit is one
+      playbook execution though, so a playbook running five roles reports one
+      run event against the playbook's slug, not five. Give a role its own
+      playbook when it needs valuing on its own.
+    - Ad-hoc C(ansible) commands report nothing unless C(bin_ansible_callbacks)
+      is enabled, because the ad-hoc CLI does not load notification callbacks.
+      With it on, set I(automation) for those commands, because Ansible names
+      the synthetic playbook C(__adhoc_playbook__) and the fallback turns that
+      into a slug called C(adhoc-playbook).
   options:
     url:
       description: Base URL of your LumaTrack host, with no trailing path.
