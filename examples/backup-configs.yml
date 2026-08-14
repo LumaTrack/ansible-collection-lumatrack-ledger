@@ -1,0 +1,22 @@
+---
+# A run that fails on one host out of three:
+#
+#   ansible-playbook -i examples/inventory.ini examples/backup-configs.yml
+#
+# It reports status=failure against network-config-backup, with a
+# failure_reason naming the task that broke first. Partial success is still a
+# failure here: a device whose config never reached the archive is not backed
+# up, whatever the other two did.
+- name: Back up network configs
+  hosts: fleet
+  gather_facts: false
+
+  tasks:
+    - name: Pull running config
+      ansible.builtin.debug:
+        msg: "Pretending to pull the running config from {{ inventory_hostname }}"
+
+    - name: Write config to the archive
+      ansible.builtin.fail:
+        msg: "archive volume is full"
+      when: inventory_hostname == 'db-01'

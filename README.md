@@ -134,6 +134,16 @@ ansible-playbook -i 'localhost,' -c local examples/patch-servers.yml
 Uncomment the last task in that playbook to watch a failed run report as
 `status=failure`.
 
+The rest of `examples/` covers the cases worth seeing before you trust the
+numbers. They share `examples/ansible.cfg`, so run them from that directory
+with the two environment variables set:
+
+| Command | What lands in the ledger |
+|---|---|
+| `ansible-playbook -i inventory.ini patch-fleet.yml` | `success`, `units=3`; the `ignore_errors` task shows as ignored and does not spoil it |
+| `ansible-playbook -i inventory.ini backup-configs.yml` | `failure`, `failure_reason: task failed: Write config to the archive`, though two of three hosts succeeded |
+| `ansible-playbook -i inventory-unreachable.ini patch-fleet.yml` | `failure`, `failure_reason: unreachable: Check the host answers`, `metadata.unreachable: 1` |
+
 ## Tests
 
 ```bash
