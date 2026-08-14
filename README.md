@@ -56,6 +56,36 @@ environment is usually the right place for the key.
 There is also `LUMATRACK_EXTERNAL_ID` if you want to set the idempotency key
 yourself.
 
+An environment variable overrides the `ansible.cfg` value for the same option,
+which is worth remembering when a mapping in the file appears to do nothing.
+
+### Writing the mapping
+
+One line is fine while it fits:
+
+```ini
+[callback_lumatrack]
+automation_map = site.yml=os-patching,backup.yml=nightly-backup
+```
+
+Past a handful of playbooks, wrap it. `ansible.cfg` is read by `configparser`,
+which joins indented continuation lines, and commas still separate the
+entries — so every line except the last ends with one:
+
+```ini
+[callback_lumatrack]
+automation_map =
+    site.yml=os-patching,
+    backup.yml=nightly-backup,
+    compliance/cis-hardening.yml=cis-hardening,
+    network/config-backup.yml=network-config-backup
+```
+
+Both forms parse to the same mapping. A fragment with no `=` is skipped rather
+than raising, so a stray trailing comma costs nothing, and a typo costs you one
+mapping instead of the whole run. `LUMATRACK_AUTOMATION_MAP` has no
+continuation syntax, so from the environment it has to be a single line.
+
 ### Which automation a playbook reports against
 
 In order: `automation` if set, then `automation_map` (matched on the full

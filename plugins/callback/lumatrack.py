@@ -59,6 +59,13 @@ DOCUMENTATION = """
           stem. Anything unmatched falls back to the slugified file stem.
         - Prefer this in production. Without it, renaming a playbook file quietly
           starts reporting against a different automation.
+        - In C(ansible.cfg) the value may be one line, or spread over several
+          indented continuation lines once it stops being readable. Entries are
+          separated by commas either way, so every wrapped line except the last
+          needs a trailing comma. A fragment without an C(=) is skipped rather
+          than raising, which makes a stray trailing comma harmless.
+        - The environment variable takes precedence over the C(ansible.cfg)
+          value, and has to be a single line.
       type: str
       env:
         - name: LUMATRACK_AUTOMATION_MAP
@@ -88,7 +95,17 @@ EXAMPLES = """
 #   url = https://lumatrack.io
 #   automation_map = site.yml=os-patching,backup.yml=nightly-backup
 #
-# Or entirely from the environment:
+# The same mapping, wrapped once there are more than a handful. Continuation
+# lines are indented, and the comma still separates entries, so every line but
+# the last ends with one:
+#
+#   [callback_lumatrack]
+#   automation_map =
+#       site.yml=os-patching,
+#       backup.yml=nightly-backup,
+#       compliance/cis-hardening.yml=cis-hardening
+#
+# Or entirely from the environment, where it has to be a single line:
 #
 #   export LUMATRACK_URL=https://lumatrack.io
 #   export LUMATRACK_KEY=lmt_your_ingest_key

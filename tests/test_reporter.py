@@ -84,6 +84,20 @@ class ParseMappingTests(unittest.TestCase):
     def test_entry_without_an_equals_sign_is_skipped(self):
         self.assertEqual(reporter.parse_mapping("nonsense,a=b"), {"a": "b"})
 
+    def test_parses_a_wrapped_ansible_cfg_value(self):
+        """configparser joins indented continuation lines with newlines, so a
+        wrapped `automation_map` arrives with a leading newline and embedded
+        ones. The README documents that form; this is what it produces."""
+        wrapped = "\nsite.yml=os-patching,\nbackup.yml=nightly-backup,\ncis.yml=cis-hardening"
+        self.assertEqual(
+            reporter.parse_mapping(wrapped),
+            {
+                "site.yml": "os-patching",
+                "backup.yml": "nightly-backup",
+                "cis.yml": "cis-hardening",
+            },
+        )
+
 
 class ResolveSlugTests(unittest.TestCase):
     def test_explicit_slug_wins_over_everything(self):
