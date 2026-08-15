@@ -77,7 +77,7 @@ automation_map = site.yml=os-patching,backup.yml=nightly-backup
 
 Past a handful of playbooks, wrap it. `ansible.cfg` is read by `configparser`,
 which joins indented continuation lines, and commas still separate the
-entries — so every line except the last ends with one:
+entries, so every line except the last ends with one:
 
 ```ini
 [callback_lumatrack]
