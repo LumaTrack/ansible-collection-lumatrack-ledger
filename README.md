@@ -26,8 +26,15 @@ automation_map = site.yml=os-patching,backup.yml=nightly-backup
 ```
 
 ```bash
-export LUMATRACK_URL=https://lumatrack.io
 export LUMATRACK_KEY=lmt_your_ingest_key
+```
+
+The key is the only thing you have to set. Reporting goes to
+`https://lumatrack.io` unless you point it somewhere else, which you only need
+if you run LumaTrack on your own domain:
+
+```bash
+export LUMATRACK_URL=https://ledger.your-company.com
 ```
 
 Use an ingest-scope key on a control node. It can record runs and it cannot
@@ -47,7 +54,7 @@ environment is usually the right place for the key.
 
 | Option | Environment variable | What it does |
 |---|---|---|
-| `url` | `LUMATRACK_URL` | Your LumaTrack host, no trailing path |
+| `url` | `LUMATRACK_URL` | Your LumaTrack host, no trailing path. Defaults to `https://lumatrack.io`; set it only for a self-hosted or custom domain |
 | `key` | `LUMATRACK_KEY` | API key; ingest scope is enough |
 | `automation` | `LUMATRACK_AUTOMATION` | Force every playbook onto one slug |
 | `automation_map` | `LUMATRACK_AUTOMATION_MAP` | `playbook=slug` pairs, comma separated |
@@ -183,7 +190,6 @@ in the [open-source starter kit](https://github.com/LumaTrack/automation-roi-sta
 ## Try it
 
 ```bash
-export LUMATRACK_URL=https://lumatrack.io
 export LUMATRACK_KEY=lmt_your_ingest_key
 export LUMATRACK_AUTOMATION=os-patching
 ansible-playbook -i 'localhost,' -c local examples/patch-servers.yml

@@ -33,8 +33,12 @@ DOCUMENTATION = """
       into a slug called C(adhoc-playbook).
   options:
     url:
-      description: Base URL of your LumaTrack host, with no trailing path.
+      description:
+        - Base URL of your LumaTrack host, with no trailing path.
+        - Leave it unset for the hosted service. Set it when you run LumaTrack
+          on your own domain.
       type: str
+      default: https://lumatrack.io
       env:
         - name: LUMATRACK_URL
       ini:

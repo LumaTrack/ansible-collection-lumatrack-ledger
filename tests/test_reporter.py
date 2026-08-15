@@ -240,10 +240,33 @@ class PostRunTests(StubServerMixin, unittest.TestCase):
         self.assertIsNone(result.status_code)
         self.assertTrue(result.message)
 
-    def test_missing_configuration_is_reported_without_a_request(self):
+    def test_a_missing_key_is_reported_without_a_request(self):
         result = reporter.post_run("", "", {"automation": "a"})
         self.assertFalse(result.ok)
         self.assertEqual(self.server.requests, [])
+
+
+class ResolveBaseUrlTests(unittest.TestCase):
+    """Nearly every install reports to lumatrack.io, so an unset url means
+    that rather than a configuration error. A custom host stays possible for
+    anyone running LumaTrack on their own domain."""
+
+    def test_unset_url_falls_back_to_the_hosted_service(self):
+        self.assertEqual(reporter.resolve_base_url(None), "https://lumatrack.io")
+        self.assertEqual(reporter.resolve_base_url(""), "https://lumatrack.io")
+        self.assertEqual(reporter.resolve_base_url("   "), "https://lumatrack.io")
+
+    def test_an_explicit_host_wins(self):
+        self.assertEqual(
+            reporter.resolve_base_url("https://ledger.acme.example"),
+            "https://ledger.acme.example",
+        )
+
+    def test_trailing_slashes_and_padding_are_trimmed(self):
+        self.assertEqual(
+            reporter.resolve_base_url("  https://ledger.acme.example//  "),
+            "https://ledger.acme.example",
+        )
 
 
 class ExternalIdTests(unittest.TestCase):

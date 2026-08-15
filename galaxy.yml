@@ -1,6 +1,6 @@
 namespace: lumatrack
 name: ledger
-version: 1.0.1
+version: 1.1.0
 readme: README.md
 authors:
   - LumaTrack <support@lumatrack.io>
@@ -15,10 +15,10 @@ tags:
   - roi
   - automation
   - awx
-repository: https://github.com/LumaTrack/lumatrack
+repository: https://github.com/LumaTrack/ansible-collection-lumatrack-ledger
 documentation: https://lumatrack.io/docs/integrations/ansible/
 homepage: https://lumatrack.io/
-issues: https://github.com/LumaTrack/lumatrack/issues
+issues: https://github.com/LumaTrack/ansible-collection-lumatrack-ledger/issues
 build_ignore:
   - tests
   - .pytest_cache

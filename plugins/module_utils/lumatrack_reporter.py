@@ -20,6 +20,11 @@ import uuid
 DEFAULT_TIMEOUT = 10
 RUNS_PATH = "/api/v1/runs"
 
+# Almost every control node reports to the hosted service, so an unset url is
+# that rather than a mistake. A custom host stays configurable for anyone
+# running LumaTrack on their own domain.
+DEFAULT_BASE_URL = "https://lumatrack.io"
+
 # Server-side maxima from the /runs request schema (core/api.py).
 MAX_EXTERNAL_ID = 200
 MAX_FAILURE_REASON = 200
@@ -140,14 +145,19 @@ def build_payload(
     return payload
 
 
+def resolve_base_url(base_url):
+    """Which host to report to. Unset means the hosted service."""
+    return (base_url or "").strip().rstrip("/") or DEFAULT_BASE_URL
+
+
 def post_run(base_url, api_key, payload, timeout=DEFAULT_TIMEOUT):
     """Record one run. Returns a RunResult and never raises."""
-    if not base_url or not api_key:
+    if not api_key:
         return RunResult(
             False,
-            message="LUMATRACK_URL and LUMATRACK_KEY must both be set; nothing was reported.",
+            message="LUMATRACK_KEY must be set; nothing was reported.",
         )
-    url = base_url.rstrip("/") + RUNS_PATH
+    url = resolve_base_url(base_url) + RUNS_PATH
     body = json.dumps(payload).encode("utf-8")
     request = urllib.request.Request(
         url,

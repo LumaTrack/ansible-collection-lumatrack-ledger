@@ -2,7 +2,6 @@
 # A runnable example. With the callback enabled (see ansible.cfg next to this
 # file), running it reports one run event to LumaTrack:
 #
-#   export LUMATRACK_URL=https://lumatrack.io
 #   export LUMATRACK_KEY=lmt_your_ingest_key
 #   ansible-playbook -i localhost, -c local examples/patch-servers.yml
 #
